@@ -1,26 +1,94 @@
+/* app/globals.css */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* 1. Konfigurasi Tema (Pengganti tailwind.config.ts) */
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Orbitron", monospace;
+  --font-poppins: "Poppins", sans-serif; /* <--- Font Poppins Baru */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-darkBg: #020402;
+  --color-cardBg: #0a110a;
+  --color-primary: #39ff14;
+  --color-secondary: #00cba9;
+  --color-cyan: #06b6d4;
+  --color-textDim: #94a3b8;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-float-slow: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 3s infinite;
+  --animate-spin-slow: spin 15s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.2; filter: blur(20px); }
+    50% { opacity: 0.5; filter: blur(30px); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 2. Base Styles & Custom CSS Portfolio Anda */
+@layer base {
+  body {
+    background-color: var(--color-darkBg);
+    color: white;
+  }
 }
+
+@layer utilities {
+  .cyber-grid {
+    position: fixed; inset: 0;
+    background-image: 
+        linear-gradient(to right, rgba(57, 255, 20, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    z-index: -2; 
+    transform: perspective(500px) rotateX(10deg) scale(1.2);
+  }
+
+  .particles {
+    position: fixed; inset: 0; z-index: -1;
+    background-image: radial-gradient(rgba(200, 255, 200, 1), rgba(57, 255, 20,.2) 2px, transparent 10px),
+    radial-gradient(rgba(200, 255, 200, 1), rgba(57, 255, 20,.15) 1px, transparent 5px);
+    background-size: 550px 550px, 350px 350px;
+  }
+
+  .cyber-glitch:hover { 
+    text-shadow: 3px 0px 0px rgba(57, 255, 20, 0.5), -3px 0px 0px rgba(0, 203, 169, 0.5); 
+  }
+  
+  .image-fade-bottom { 
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%); 
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%); 
+  }
+
+  /* Input styles untuk halaman Admin / Login */
+  .cyber-input {
+    background-color: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(57, 255, 20, 0.3);
+    color: white;
+    transition: all 0.3s ease;
+  }
+  
+  .cyber-input:focus {
+    outline: none;
+    border-color: #39ff14;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+    background-color: rgba(10, 17, 10, 0.9);
+  }
+  
+  .cyber-input-secondary:focus {
+    border-color: #00cba9;
+    box-shadow: 0 0 15px rgba(0, 203, 169, 0.2);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #020402; }
+::-webkit-scrollbar-thumb { background: #39ff14; border-radius: 10px; }
