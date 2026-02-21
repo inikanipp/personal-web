@@ -392,7 +392,7 @@ export default function Home() {
               </h2>
               <p className="text-textMuted mt-4 max-w-2xl text-lg">A selection of my recent data and machine learning projects.</p>
             </div>
-            {/* Dekorasi Panah (Opsional agar terlihat dinamis) */}
+            {/* Dekorasi Panah */}
             <div className="hidden md:block text-blue-200 animate-pulse">
                <svg className="w-12 h-12 rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </div>
@@ -446,8 +446,10 @@ export default function Home() {
                   </div>
                   <a href={proj.source_link} target="_blank" rel="noreferrer" className="flex items-center justify-center px-5 py-2.5 bg-textMain text-white text-sm font-bold rounded-full hover:bg-blue-600 transition-all duration-300 gap-2">
                     View
-                    {/* Arrow slides to the right on hover */}
-                    <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7-7m7-7H3"></path></svg>
+                    {/* Ikon panah baru yang dijamin aman */}
+                    <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
                   </a>
                 </div>
               </div>
