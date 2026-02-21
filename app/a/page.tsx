@@ -33,10 +33,10 @@ export default function Admin() {
   const checkUser = async () => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
-      router.push("/login");
+      router.push("/l");
     } else {
       setLoading(false);
-      fetchData(); // Fetch data jika sudah login
+      fetchData();
     }
   };
 
@@ -66,9 +66,9 @@ export default function Admin() {
     ]);
     if (error) alert(error.message);
     else {
-      showToast("Portfolio sequence initialized!");
+      showToast("Project deployed successfully!");
       setPTitle(""); setPImg(""); setPTags(""); setPDesc(""); setPLink("");
-      fetchData(); // Refresh list setelah insert
+      fetchData();
     }
   };
 
@@ -78,7 +78,7 @@ export default function Admin() {
     if (error) alert(error.message);
     else {
       showToast("Project deleted successfully!");
-      fetchData(); // Refresh list setelah delete
+      fetchData();
     }
   };
 
@@ -90,83 +90,93 @@ export default function Admin() {
     ]);
     if (error) alert(error.message);
     else {
-      showToast("Knowledge transmission broadcasted!");
+      showToast("Article broadcasted successfully!");
       setBTitle(""); setBLink(""); setBDate(""); setBDesc("");
-      fetchData(); // Refresh list setelah insert
+      fetchData();
     }
   };
 
   const deleteBlog = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this transmission?")) return;
+    if (!window.confirm("Are you sure you want to delete this article?")) return;
     const { error } = await supabase.from("blogs").delete().eq("id", id);
     if (error) alert(error.message);
     else {
-      showToast("Transmission deleted successfully!");
-      fetchData(); // Refresh list setelah delete
+      showToast("Article deleted successfully!");
+      fetchData();
     }
   };
 
-  if (loading) return <div className="min-h-screen bg-darkBg text-white flex items-center justify-center">Loading Secure Interface...</div>;
+  if (loading) return <div className="min-h-screen bg-bgLight text-textMain flex items-center justify-center font-bold">Loading Secure Interface...</div>;
 
   return (
-    <div className="bg-darkBg text-white font-sans min-h-screen flex flex-col relative overflow-x-hidden">
-      <div className="cyber-grid"></div>
+    <div className="bg-bgLight text-textMain font-sans min-h-screen flex flex-col relative overflow-x-hidden">
       
-      <nav className="w-full z-50 bg-darkBg/80 backdrop-blur-xl border-b border-primary/20 p-4 flex justify-between">
-        <h1 className="text-xl font-bold font-mono">SYS_ADMIN <span className="text-primary">TERMINAL</span></h1>
-        <div className="flex gap-4">
-          <button onClick={() => router.push('/')} className="text-textDim hover:text-primary font-mono text-xs uppercase transition">Return Main</button>
-          <button onClick={handleLogout} className="text-red-500 hover:text-red-400 font-mono text-xs uppercase transition">Logout</button>
+      {/* NAVBAR */}
+      <nav className="w-full z-50 bg-white/80 backdrop-blur-md border-b border-border p-4 px-6 flex justify-between items-center sticky top-0 shadow-sm">
+        <h1 className="text-xl font-black tracking-tight text-textMain">SYS_<span className="text-blue-600">ADMIN</span></h1>
+        <div className="flex gap-4 items-center">
+          <button onClick={() => router.push('/')} className="text-textMuted hover:text-blue-600 font-bold text-sm transition-colors">View Live Site</button>
+          <span className="w-px h-4 bg-border"></span>
+          <button onClick={handleLogout} className="text-red-500 hover:text-red-600 font-bold text-sm transition-colors">Logout</button>
         </div>
       </nav>
 
-      <main className="container mx-auto px-6 py-12 max-w-7xl z-10 flex-grow">
+      <main className="container mx-auto px-6 py-10 max-w-7xl z-10 flex-grow">
         
         {/* --- FORM SECTION --- */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          
           {/* Portfolio Form */}
-          <div className="bg-cardBg border border-primary/20 rounded-3xl p-6">
-            <h3 className="text-xl font-bold font-mono text-primary mb-6">Deploy Portfolio</h3>
+          <div className="bg-white border border-border rounded-[24px] p-8 shadow-sm">
+            <h3 className="text-2xl font-black text-textMain mb-6 flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-blue-600"></span>
+              Deploy Portfolio
+            </h3>
             <form onSubmit={submitProject} className="space-y-4">
-              <input value={pTitle} onChange={e => setPTitle(e.target.value)} required placeholder="Project Title" className="cyber-input w-full p-3 rounded" />
-              <input value={pImg} onChange={e => setPImg(e.target.value)} required type="url" placeholder="Image URL (KOSONGKAN JIKA TANPA GAMBAR)" className="cyber-input w-full p-3 rounded" />
-              <input value={pTags} onChange={e => setPTags(e.target.value)} required placeholder="Tech Stack (Comma Separated)" className="cyber-input w-full p-3 rounded" />
-              <textarea value={pDesc} onChange={e => setPDesc(e.target.value)} required rows={4} placeholder="Description" className="cyber-input w-full p-3 rounded resize-none" />
-              <input value={pLink} onChange={e => setPLink(e.target.value)} required type="url" placeholder="Source Code Link" className="cyber-input w-full p-3 rounded" />
-              <button type="submit" className="w-full bg-primary/10 hover:bg-primary text-primary hover:text-black border border-primary py-3 rounded uppercase font-bold transition">Initialize Deployment</button>
+              <input value={pTitle} onChange={e => setPTitle(e.target.value)} required placeholder="Project Title" className="w-full p-3.5 rounded-xl border border-border bg-bgLight focus:outline-none focus:border-blue-600 transition-colors" />
+              <input value={pImg} onChange={e => setPImg(e.target.value)} required type="url" placeholder="Image URL (KOSONGKAN JIKA TANPA GAMBAR)" className="w-full p-3.5 rounded-xl border border-border bg-bgLight focus:outline-none focus:border-blue-600 transition-colors" />
+              <input value={pTags} onChange={e => setPTags(e.target.value)} required placeholder="Tech Stack (Comma Separated)" className="w-full p-3.5 rounded-xl border border-border bg-bgLight focus:outline-none focus:border-blue-600 transition-colors" />
+              <textarea value={pDesc} onChange={e => setPDesc(e.target.value)} required rows={4} placeholder="Description" className="w-full p-3.5 rounded-xl border border-border bg-bgLight focus:outline-none focus:border-blue-600 transition-colors resize-none" />
+              <input value={pLink} onChange={e => setPLink(e.target.value)} required type="url" placeholder="Source Code Link" className="w-full p-3.5 rounded-xl border border-border bg-bgLight focus:outline-none focus:border-blue-600 transition-colors" />
+              <button type="submit" className="w-full bg-textMain hover:bg-blue-600 text-white py-4 rounded-xl font-bold transition-colors mt-2">Initialize Deployment</button>
             </form>
           </div>
 
           {/* Blog Form */}
-          <div className="bg-cardBg border border-secondary/20 rounded-3xl p-6">
-            <h3 className="text-xl font-bold font-mono text-secondary mb-6">Transmit Knowledge</h3>
+          <div className="bg-white border border-border rounded-[24px] p-8 shadow-sm">
+            <h3 className="text-2xl font-black text-textMain mb-6 flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-indigo-600"></span>
+              Add New Article
+            </h3>
             <form onSubmit={submitBlog} className="space-y-4">
-              <input value={bTitle} onChange={e => setBTitle(e.target.value)} required placeholder="Article Title" className="cyber-input cyber-input-secondary w-full p-3 rounded" />
-              <input value={bLink} onChange={e => setBLink(e.target.value)} required type="url" placeholder="Medium URL" className="cyber-input cyber-input-secondary w-full p-3 rounded" />
-              <input value={bDate} onChange={e => setBDate(e.target.value)} required type="date" className="cyber-input cyber-input-secondary w-full p-3 rounded" style={{ colorScheme: 'dark' }} />
-              <textarea value={bDesc} onChange={e => setBDesc(e.target.value)} required rows={4} placeholder="Excerpt" className="cyber-input cyber-input-secondary w-full p-3 rounded resize-none" />
-              <button type="submit" className="w-full bg-secondary/10 hover:bg-secondary text-secondary hover:text-black border border-secondary py-3 rounded uppercase font-bold transition">Broadcast Article</button>
+              <input value={bTitle} onChange={e => setBTitle(e.target.value)} required placeholder="Article Title" className="w-full p-3.5 rounded-xl border border-border bg-bgLight focus:outline-none focus:border-indigo-600 transition-colors" />
+              <input value={bLink} onChange={e => setBLink(e.target.value)} required type="url" placeholder="Medium URL" className="w-full p-3.5 rounded-xl border border-border bg-bgLight focus:outline-none focus:border-indigo-600 transition-colors" />
+              {/* Note: Tidak perlu colorScheme dark lagi karena tema sudah light */}
+              <input value={bDate} onChange={e => setBDate(e.target.value)} required type="date" className="w-full p-3.5 rounded-xl border border-border bg-bgLight focus:outline-none focus:border-indigo-600 transition-colors text-textMuted" />
+              <textarea value={bDesc} onChange={e => setBDesc(e.target.value)} required rows={4} placeholder="Excerpt (Short Summary)" className="w-full p-3.5 rounded-xl border border-border bg-bgLight focus:outline-none focus:border-indigo-600 transition-colors resize-none" />
+              <button type="submit" className="w-full bg-textMain hover:bg-indigo-600 text-white py-4 rounded-xl font-bold transition-colors mt-2">Publish Article</button>
             </form>
           </div>
         </div>
 
         {/* --- LIST & MANAGE SECTION --- */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
           {/* Projects List */}
-          <div className="bg-cardBg border border-primary/20 rounded-3xl p-6">
-            <h3 className="text-xl font-bold font-mono text-primary mb-6">Manage Projects</h3>
-            <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2" style={{ scrollbarWidth: 'thin', scrollbarColor: '#39ff14 transparent' }}>
+          <div className="bg-white border border-border rounded-[24px] p-8 shadow-sm">
+            <h3 className="text-xl font-bold text-textMain mb-6">Manage Projects</h3>
+            <div className="space-y-3 max-h-[400px] overflow-y-auto pr-3 custom-scrollbar">
               {projects.length === 0 ? (
-                <p className="text-textDim text-sm font-mono">No projects deployed yet.</p>
+                <p className="text-textMuted text-sm">No projects deployed yet.</p>
               ) : (
                 projects.map((p) => (
-                  <div key={p.id} className="flex justify-between items-center p-4 border border-primary/10 bg-darkBg/50 rounded-lg hover:border-primary/30 transition">
+                  <div key={p.id} className="flex justify-between items-center p-4 border border-border bg-bgLight/50 rounded-xl hover:bg-bgLight transition-colors">
                     <div className="overflow-hidden pr-4">
-                      <h4 className="text-white font-bold text-sm truncate">{p.title}</h4>
-                      <p className="text-textDim text-xs truncate font-mono mt-1">{p.tech_stack}</p>
+                      <h4 className="text-textMain font-bold text-base truncate">{p.title}</h4>
+                      <p className="text-textMuted text-xs truncate mt-1 font-medium">{p.tech_stack}</p>
                     </div>
-                    <button onClick={() => deleteProject(p.id)} className="shrink-0 text-[10px] font-mono font-bold text-red-500 border border-red-500/30 hover:bg-red-500 hover:text-white px-3 py-1.5 rounded transition">
-                      DELETE
+                    <button onClick={() => deleteProject(p.id)} className="shrink-0 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-600 hover:text-white px-4 py-2 rounded-lg transition-colors">
+                      Delete
                     </button>
                   </div>
                 ))
@@ -175,20 +185,20 @@ export default function Admin() {
           </div>
 
           {/* Blogs List */}
-          <div className="bg-cardBg border border-secondary/20 rounded-3xl p-6">
-            <h3 className="text-xl font-bold font-mono text-secondary mb-6">Manage Transmissions</h3>
-            <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2" style={{ scrollbarWidth: 'thin', scrollbarColor: '#00cba9 transparent' }}>
+          <div className="bg-white border border-border rounded-[24px] p-8 shadow-sm">
+            <h3 className="text-xl font-bold text-textMain mb-6">Manage Articles</h3>
+            <div className="space-y-3 max-h-[400px] overflow-y-auto pr-3 custom-scrollbar">
               {blogs.length === 0 ? (
-                <p className="text-textDim text-sm font-mono">No transmissions broadcasted yet.</p>
+                <p className="text-textMuted text-sm">No articles broadcasted yet.</p>
               ) : (
                 blogs.map((b) => (
-                  <div key={b.id} className="flex justify-between items-center p-4 border border-secondary/10 bg-darkBg/50 rounded-lg hover:border-secondary/30 transition">
+                  <div key={b.id} className="flex justify-between items-center p-4 border border-border bg-bgLight/50 rounded-xl hover:bg-bgLight transition-colors">
                     <div className="overflow-hidden pr-4">
-                      <h4 className="text-white font-bold text-sm truncate">{b.title}</h4>
-                      <p className="text-textDim text-xs truncate font-mono mt-1">{b.publish_date}</p>
+                      <h4 className="text-textMain font-bold text-base truncate">{b.title}</h4>
+                      <p className="text-textMuted text-xs truncate mt-1 font-medium">{b.publish_date}</p>
                     </div>
-                    <button onClick={() => deleteBlog(b.id)} className="shrink-0 text-[10px] font-mono font-bold text-red-500 border border-red-500/30 hover:bg-red-500 hover:text-white px-3 py-1.5 rounded transition">
-                      DELETE
+                    <button onClick={() => deleteBlog(b.id)} className="shrink-0 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-600 hover:text-white px-4 py-2 rounded-lg transition-colors">
+                      Delete
                     </button>
                   </div>
                 ))
@@ -201,8 +211,13 @@ export default function Admin() {
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-10 right-10 z-50 bg-black border-l-4 border-primary p-4 rounded-lg shadow-[0_0_20px_rgba(57,255,20,0.2)]">
-          <p className="text-white font-mono text-sm">{toastMsg}</p>
+        <div className="fixed bottom-10 right-10 z-50 bg-white border border-blue-600 p-4 rounded-xl shadow-2xl animate__animated animate__fadeInUp">
+          <div className="flex items-center gap-3">
+            <span className="flex items-center justify-center w-6 h-6 bg-blue-100 text-blue-600 rounded-full">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"></path></svg>
+            </span>
+            <p className="text-textMain font-bold text-sm">{toastMsg}</p>
+          </div>
         </div>
       )}
     </div>
